@@ -33,7 +33,7 @@ footer{color:var(--muted);font-size:14px;padding:30px 20px;border-top:1px solid 
 @media(max-width:640px){.row{grid-template-columns:1fr 1fr 1fr 32px}.row .d{grid-column:1/-1}}
 @media print{header,footer,.noprint,.cta,main>h2,main>p,main>ul,.calc{display:none!important}.inv{border:0;padding:0;margin:0}.inv input{border:0;background:none;padding:2px 0}h1{display:none}}
 </style></head><body>
-<header><div class="wrap"><a href="./">Wondevi Productions</a><nav><a href="index.html">Hourly rate</a><a href="job-quote-calculator.html">Job quote</a><a href="sole-trader-gst-bas-calculator.html">GST estimate</a><a href="mobile-mechanic-hourly-rate.html">Rate guide</a><a href="parts-markup-guide.html">Parts markup</a><a href="call-out-fee-and-travel-charges.html">Call-out</a><a href="mechanic-workshop-whs-checklist.html">WHS kit</a><a href="used-car-inspection-checklist.html">Used car</a><a href="tradie-hourly-rate-australia.html">Tradie rates</a><a href="tax-invoice-template-australia.html">Electrician rate</a><a href="used-car-test-drive-checklist.html">Test drive</a><a href="tax-invoice-template-australia.html">Invoice</a><a href="budget-by-paycheck-calculator.html">Paycheck budget</a><a href="annual-budget-calculator.html">Annual budget</a><a href="reorder-point-calculator.html">Reorder point</a><a href="shop/">Shop</a></nav></div></header>
+<header><div class="wrap"><a href="./">Wondevi Productions</a><nav><a href="index.html">Hourly rate</a><a href="job-quote-calculator.html">Job quote</a><a href="sole-trader-gst-bas-calculator.html">GST estimate</a><a href="mobile-mechanic-hourly-rate.html">Rate guide</a><a href="parts-markup-guide.html">Parts markup</a><a href="call-out-fee-and-travel-charges.html">Call-out</a><a href="mechanic-workshop-whs-checklist.html">WHS kit</a><a href="used-car-inspection-checklist.html">Used car</a><a href="tradie-hourly-rate-australia.html">Tradie rates</a><a href="electrician-hourly-rate-australia.html">Electrician rate</a><a href="used-car-test-drive-checklist.html">Test drive</a><a href="tax-invoice-template-australia.html">Invoice</a><a href="budget-by-paycheck-calculator.html">Paycheck budget</a><a href="annual-budget-calculator.html">Annual budget</a><a href="reorder-point-calculator.html">Reorder point</a><a href="shop/">Shop</a></nav></div></header>
 <main class="wrap">
 <h1>Free tax invoice template for Australian tradies</h1>
 <p class="lead noprint">Fill it in below and GST is worked out for you. Then print it, save it as a PDF (choose "Save as PDF" in the print window) or download a CSV that opens in Excel or Google Sheets. Nothing you type leaves your browser.</p>
@@ -45,7 +45,7 @@ footer{color:var(--muted);font-size:14px;padding:30px 20px;border-top:1px solid 
 <div><label>Invoice number</label><input id="no" value="INV-0001"></div>
 <div><label>Invoice date</label><input id="dt" type="date"></div>
 <div><label>Bill to (customer name or business)</label><input id="cn"></div>
-<div><label>Customer ABN (needed on sales of $1,000+)</label><input id="cabn"></div>
+<div><label for="cabn">Customer ABN</label><input id="cabn"></div>
 <div><label>Due date / terms</label><input id="due" value="Due within 7 days"></div>
 <div><label>Payment details (BSB / account / PayID)</label><input id="pay"></div>
 </div>
@@ -57,6 +57,7 @@ footer{color:var(--muted);font-size:14px;padding:30px 20px;border-top:1px solid 
 <div class="tot">Subtotal ex GST: <span id="sub">$0.00</span><br>GST: <span id="g">$0.00</span><br><b>Total: <span id="tt">$0.00</span></b></div>
 </div>
 <div class="noprint"><button class="btn2" onclick="window.print()">Print / save as PDF</button><button class="btn2" onclick="csv()">Download CSV for Excel</button></div>
+<p class="noprint">For ongoing records, the <a href="https://www.etsy.com/listing/4620012571" rel="nofollow">paid sole trader bookkeeping spreadsheet on Etsy</a> tracks invoices, payments and expenses.</p>
 <h2>What a valid tax invoice must show (ATO)</h2>
 <p>If you are registered for GST, a customer can ask you for a tax invoice for any sale over $82.50 including GST, and you have to give one within 28 days. For sales under $1,000 it must show:</p>
 <ul>
