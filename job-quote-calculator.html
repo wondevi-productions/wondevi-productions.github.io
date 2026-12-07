@@ -53,6 +53,11 @@ footer{color:var(--muted);font-size:14px;padding:30px 20px;border-top:1px solid 
 <div class="card"><small>GST</small><b id="qgstout">-</b><small>10% when ticked</small></div>
 <div class="card" id="qtotalcard"><small>Customer total</small><b id="qtot">-</b><small id="qtotnote">inc GST</small></div>
 </div>
+<h2 style="font-size:1.2rem;margin-top:22px">Copy this quote as text</h2>
+<p style="font-size:14px;margin:0 0 6px">A plain-text breakdown you can paste into a text message, email or your invoice app. Edit the job description first.</p>
+<div><label for="qdesc">Job description</label><input id="qdesc" type="text" value="Front brake pads and rotor machining" maxlength="120"></div>
+<textarea id="qtext" readonly rows="10" style="width:100%;margin-top:10px;padding:10px;font:14px/1.5 ui-monospace,Consolas,monospace;border:1px solid #C9D1DC;border-radius:8px;background:#fff"></textarea>
+<button id="qcopy" type="button" class="btn" style="border:0;cursor:pointer;font-size:16px">Copy quote text</button> <span id="qcopied" style="font-size:14px;color:var(--teal)"></span>
 </div>
 <script>
 const q=id=>document.getElementById(id),qn=id=>Math.max(0,parseFloat(q(id).value)||0),qm=v=>'$'+v.toFixed(2);
@@ -64,8 +69,20 @@ function quote(){
   q('qlab').textContent=qm(labour);q('qtrav').textContent=qm(travel);q('qpsell').textContent=qm(psell);
   q('qsub').textContent=qm(sub);q('qgstout').textContent=qm(gst);q('qtot').textContent=qm(tot);
   q('qtotnote').textContent=gstOn?'inc GST':'GST not added';
+  const L=[];L.push('QUOTE: '+(q('qdesc').value.trim()||'Job'));L.push('');
+  if(labour)L.push('Labour: '+hrs+' h x '+qm(rate)+' = '+qm(labour));
+  if(call)L.push('Call-out: '+qm(call));
+  if(km*kmrate)L.push('Travel: '+km+' km x '+qm(kmrate)+' = '+qm(km*kmrate));
+  if(psell)L.push('Parts: '+qm(psell));
+  if(con)L.push('Consumables: '+qm(con));
+  L.push('Subtotal (ex GST): '+qm(sub));
+  if(gstOn)L.push('GST 10%: '+qm(gst));
+  L.push('TOTAL'+(gstOn?' (inc GST)':'')+': '+qm(tot));L.push('');
+  L.push('Price valid for 30 days. Any extra work will be quoted and agreed before it starts.');
+  q('qtext').value=L.join('\n');
 }
-document.querySelectorAll('#qhrs,#qrate,#qcall,#qkm,#qkmrate,#qparts,#qmark,#qcon,#qgst').forEach(el=>el.addEventListener('input',quote));
+document.querySelectorAll('#qhrs,#qrate,#qcall,#qkm,#qkmrate,#qparts,#qmark,#qcon,#qgst,#qdesc').forEach(el=>el.addEventListener('input',quote));
+q('qcopy').addEventListener('click',()=>{const t=q('qtext');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>q('qcopied').textContent='Copied',()=>{document.execCommand('copy');q('qcopied').textContent='Copied'})});
 quote();
 </script>
 <h2>What each line means</h2>
@@ -76,6 +93,17 @@ quote();
 <li><b>GST</b> is 10% of the ex-GST subtotal, added only if you tick the box. Tick it when you are registered for GST and the job is taxable.</li>
 </ul>
 <p>Worked example with the numbers already filled in: 2 hours at $110 = $220 labour, $0 call-out + 20 km at $1.50 = $30 travel, parts $80 plus 50% = $120, consumables $10. Subtotal $380. GST $38. Customer total <b>$418</b>.</p>
+<h2>Three worked job quotes</h2>
+<p>The inputs below are made-up examples to show the maths, not recommended or typical rates. Put your own costs into the calculator above.</p>
+<table>
+<tr><th>Example job</th><th>Labour</th><th>Travel</th><th>Parts + markup</th><th>Consumables</th><th>Subtotal ex GST</th><th>Total inc GST</th></tr>
+<tr><td>Mobile mechanic: front brake pads</td><td>1.5 h x $120 = $180</td><td>$40 call-out + 15 km x $1.50 = $62.50</td><td>$90 + 40% = $126</td><td>$15</td><td>$383.50</td><td>$421.85</td></tr>
+<tr><td>Electrician: replace 3 power points</td><td>2 h x $130 = $260</td><td>$60 call-out, 0 km = $60</td><td>$45 + 50% = $67.50</td><td>$10</td><td>$397.50</td><td>$437.25</td></tr>
+<tr><td>Handyman, not GST registered: hang a door</td><td>3 h x $85 = $255</td><td>25 km x $1.20 = $30</td><td>$0 (customer supplies door)</td><td>$12</td><td>$297</td><td>$297 (no GST added)</td></tr>
+</table>
+<p>Two things the examples show. First, labour is usually the biggest line, so a small change in your hourly rate moves the total more than a parts markup does. Second, the third job has no GST because the business is not registered: never add GST unless you are registered.</p>
+<h2>Fixed quote or estimate?</h2>
+<p>A <b>quote</b> is a fixed price for a defined job. An <b>estimate</b> is your best guess and can change. Under the Australian Consumer Law, a business must not mislead a customer about price, so if the final bill could be higher, call it an estimate and say what could change it (for example seized bolts or hidden damage). If you find extra work during a quoted job, stop and get the customer's agreement to the new price before doing it. The ACCC (accc.gov.au) has guidance for businesses on pricing and misleading claims.</p>
 <h2>Job quoting checklist: what to put on a written quote</h2>
 <ul>
 <li><b>Your business details</b>: business name, ABN, phone and email.</li>
